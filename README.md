@@ -1,47 +1,78 @@
-# Project Title
+# Multilingual Translation App
 
-A concise and clear description of your project goes here.
+This project is a simple local translation tool built with Python and Streamlit.  
+It detects the language of any input text and translates it to English using the mBART-50 multilingual model.  
+The app runs completely on your machine and does not require any backend server or external API.
 
-## Overview
-Explain what your project does, why it exists, and what problem it solves.
+## How It Works
 
-## Features
-- Feature 1
-- Feature 2
-- Feature 3
+1. Enter text in any language.  
+2. The app detects the language automatically.  
+3. The text is translated into English using the mBART-50 model.  
+4. You can save the translation as a `.txt` file in the `data/txt_logs/` folder.
 
 ## Project Structure
+
 ```
-project/
-├── src/
+multilingual_support/
+│
+├── app.py                      # Streamlit interface
+├── multilingual_translator.py  # Translation logic
+│
 ├── data/
-└── README.md
+│   └── txt_logs/               # Saved translations
+│
+└── assets/                     # Optional images
 ```
 
 ## Installation
-1. Clone the repository:
-   ```
-   git clone https://github.com/your-username/your-repo.git
-   ```
-2. Install dependencies:
-   ```
-   pip install -r requirements.txt
-   ```
 
-## Usage
-Provide clear steps on how to run or use the project:
+Create and activate a virtual environment:
+
+Windows:
 ```
-python main.py
+python -m venv venv
+venv\Scripts\activate
 ```
 
-## Contributing
-1. Fork the repository  
-2. Create a new branch  
-3. Commit your changes  
-4. Open a pull request  
+Mac/Linux:
+```
+python3 -m venv venv
+source venv/bin/activate
+```
 
-## License
-Specify your license here (MIT, Apache, etc.).
+Install dependencies:
 
-## Contact
-Include contact or support information here.
+```
+pip install streamlit transformers torch sentencepiece langdetect protobuf==3.20.1 pandas
+```
+
+If PyTorch fails on Windows:
+```
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+```
+
+## Running the App
+
+Run Streamlit from the project folder:
+
+```
+streamlit run app.py
+```
+
+This opens the interface in your browser.
+
+## Saving Translations
+
+After translating, click **Save Translation Log (.txt)**.  
+A `.txt` file will be created in:
+
+```
+data/txt_logs/
+```
+
+Each file contains:
+- Original text  
+- Detected language  
+- English translation  
+- Timestamp  
